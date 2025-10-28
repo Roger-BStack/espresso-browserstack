@@ -1,0 +1,11 @@
+{
+  "devices": [
+    "Google Pixel 9-16.0"
+  ],
+  "deviceLogs": true,
+  "networkLogs": true,
+  "project": "Awesome gradle plugin build RJ",
+  "package": [
+    "com.sample.browserstack.samplecalculator"
+  ]
+}

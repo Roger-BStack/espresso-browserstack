@@ -7,3 +7,14 @@
 /build
 /captures
 .externalNativeBuild
+*.apk
+*.aab
+*.aar
+*.dex
+*.hprof
+*.keystore
+*.jks
+*.zip
+*.log
+.idea/
+logs/

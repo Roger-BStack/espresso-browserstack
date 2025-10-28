@@ -1,22 +1,36 @@
-apply plugin: 'com.android.application'
-apply plugin: 'jacoco'
-jacoco {
-    toolVersion='0.7.5.201505241946'
-}
 buildscript {
     repositories {
-        mavenCentral()
+        maven {
+            url "https://plugins.gradle.org/m2/"
+        }
+        google()
+        jcenter()
+    }
+    dependencies {
+        classpath "gradle.plugin.com.browserstack.gradle:browserstack-gradle-plugin:3.1.3"
+        classpath 'com.android.tools.build:gradle:8.13.0'
+        classpath 'com.browserstack:gradle-tool:1.1.0'
     }
 }
 
+apply plugin: 'com.android.application'
+apply plugin: 'jacoco'
+apply plugin: "com.browserstack.gradle"
+apply plugin: "com.browserstack.gradle-tool"
+
+jacoco {
+    toolVersion = '0.7.5.201505241946'
+}
+
 android {
-    compileSdkVersion 30
+    compileSdkVersion 34
     dataBinding.enabled = true
 
     defaultConfig {
         applicationId "com.sample.browserstack.samplecalculator"
-        minSdkVersion 15
-        targetSdkVersion 30
+        namespace "com.sample.browserstack.samplecalculator"
+        minSdkVersion 26
+        targetSdkVersion 34
         versionCode 1
         versionName "1.0"
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
@@ -30,10 +44,17 @@ android {
             testCoverageEnabled true
         }
     }
-    compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+    configurations {
+        configureEach {
+            exclude group: 'com.google.code.findbugs', module: 'jsr305'
+        }
     }
+}
+
+browserStackConfig {
+    username = System.getenv('BROWSERSTACK_USERNAME')
+    accessKey = System.getenv('BROWSERSTACK_ACCESS_KEY')
+    configFilePath = 'browserstack.json' //'<path/to/your/json/configFile>'
 }
 
 dependencies {
@@ -42,6 +63,16 @@ dependencies {
     implementation 'androidx.constraintlayout:constraintlayout:1.1.3'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.1.0'
     androidTestImplementation 'androidx.test:rules:1.1.1'
-    androidTestImplementation 'androidx.test.ext:junit:1.1.1'
+    androidTestImplementation 'androidx.test.ext:junit:1.3.0'
     testImplementation 'junit:junit:4.12'
+    androidTestImplementation group: 'com.browserstack', name: 'browserstack-java-sdk', version: '1.32.13'
 }
+
+allprojects {
+    configurations.all {
+        resolutionStrategy.force 'com.browserstack:gradle-tool:1.1.0'
+    }
+}
+
+
+

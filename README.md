@@ -16,6 +16,11 @@
     * Enter the absolute path of your installed JDK in the text box.
 * Build the main application: `./gradlew assemble` (apk will be generated in the `app/build/outputs/apk/debug/` directory)
 * Build the test application: `./gradlew assembleAndroidTest` (apk will be generated in the `app/build/outputs/apk/androidTest/debug/` directory)
+
+## BrowserStack Gradle Plugin
+* Execute Tests Using BrowserStack Gradle Plugin: `./gradlew clean executeDebugTestsOnBrowserstack`
+
+## BrowserStack Espresso REST API
 * Upload both the apk files to BrowserStack and start a session. Refer our documentation for details: [Using Espresso with BrowserStack](https://www.browserstack.com/app-automate/espresso/get-started)
 
 ## Notes
