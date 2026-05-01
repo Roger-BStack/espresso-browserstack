@@ -1,7 +1,8 @@
 {
   "devices": [
-    "Google Pixel 9-16.0"
+    "Samsung Galaxy S25-15.0"
   ],
+  "acceptInsecureCerts": "true",
   "deviceLogs": true,
   "networkLogs": true,
   "project": "Awesome gradle plugin build RJ",
